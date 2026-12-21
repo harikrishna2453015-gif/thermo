@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-canvas: #edf1f5;
+  --color-rail: #e3eaf2;
+  --color-surface: #f8fafc;
+  --color-header: #f1f5f9;
+  --color-inset: #e9eff6;
+  --color-outline: #cbd5e1;
+  --color-rule: #dce4ed;
+  --color-brand: #243b64;
+  --color-ink: #334155;
+  --color-muted: #52657c;
+  --color-axis: #64748b;
+  --color-water: #3976b8;
+  --color-water-ink: #225b96;
+  --color-water-soft: #e1edfa;
+  --color-energy: #27865d;
+  --color-energy-ink: #156342;
+  --color-energy-soft: #def1e8;
+  --color-thermal: #c47b32;
+  --color-thermal-ink: #914910;
+  --color-thermal-soft: #fbecdc;
+  --color-power: #a67c24;
+  --color-power-ink: #76550f;
+  --color-power-soft: #f7efd7;
+  --color-critical: #b91c1c;
+  --color-critical-ink: #a11920;
+  --color-critical-soft: #fbe6e6;
+  --color-ocean: #167689;
+  --color-rust: #ae5232;
+  --color-steel: #92a9c1;
+  --color-ice: #b6d4f1;
+  --color-copper: #e9b580;
+  --color-mint: #a3d7c3;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --shadow-panel: 0 2px 5px rgb(36 59 100 / 4%), 0 1px 2px rgb(36 59 100 / 3%);
+  --shadow-popover: 0 8px 24px rgb(36 59 100 / 12%);
+}
+
+@layer base {
+  html { color-scheme: light; background: var(--color-canvas); color: var(--color-ink); }
+  body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { color: var(--color-brand); text-wrap: pretty; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  button, a, select { transition: background-color .16s, color .16s, border-color .16s, box-shadow .16s; }
+  button:disabled, input:disabled { cursor: not-allowed; }
+  button:not(:disabled):active { translate: 0 1px; }
+  :focus-visible { outline: 3px solid var(--color-water); outline-offset: 2px; }
+  ::selection { background: var(--color-ice); color: var(--color-brand); }
+  select, option, dialog { color: var(--color-ink); background: var(--color-surface); }
+  dialog { margin: auto; border: 1px solid var(--color-outline); border-radius: 1rem; box-shadow: var(--shadow-popover); }
+  dialog::backdrop { background: rgb(25 46 75 / 32%); }
+  input[type="range"] { min-height: 24px; }
+  table { font-variant-numeric: tabular-nums; border-collapse: separate; border-spacing: 0; }
+  th { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+  td { line-height: 1.5; }
+  tbody tr:nth-child(even) { background-color: var(--color-header); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-steel) transparent; }
+}
+
+@layer components {
+  .panel { min-width: 0; background: var(--color-surface); border: 1px solid var(--color-outline);
+    border-radius: 14px; box-shadow: var(--shadow-panel); }
+  .panel-title { font-size: 1rem; line-height: 1.35; font-weight: 650; letter-spacing: -.015em; color: var(--color-brand); }
+  .tabular-readout { font-variant-numeric: tabular-nums; }
+  .eyebrow { font-weight: 650; font-size: .6875rem; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+  .icon-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px;
+    border-radius: 8px; color: var(--color-brand); }
+  .icon-button:hover { background: var(--color-rail); }
+  .toolbar-control { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 36px;
+    background: var(--color-surface); border: 1px solid var(--color-outline); border-radius: 8px;
+    font-size: .8125rem; color: var(--color-brand); font-weight: 600; padding-inline: .8rem; }
+  .toolbar-control:hover { border-color: var(--color-steel); background: var(--color-header); }
+  .scada-grid-bg { background-image: radial-gradient(var(--color-rule) .85px, transparent .95px); background-size: 16px 16px; }
+  .scada-grid-bg text, svg[role="group"] text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  svg g[role="button"]:is(:hover,:focus-visible) > rect:first-of-type { stroke-width: 2.5; stroke: var(--color-brand); }
+  .recharts-wrapper .recharts-legend-item-text { color: var(--color-ink) !important; font-weight: 500; }
+  .recharts-wrapper .recharts-legend-item { margin-top: 5px; }
+  .recharts-cartesian-axis-tick-value { fill: var(--color-muted); }
+  .recharts-tooltip-wrapper { z-index: 2; max-width: 100%; }
+  .recharts-tooltip-cursor { stroke: var(--color-steel); }
+
+  [data-domain] { --tone: var(--color-brand); --tint: var(--color-inset); --deep: var(--color-brand); }
+  [data-domain="water"] { --tone: var(--color-water); --tint: var(--color-water-soft); --deep: var(--color-water-ink); }
+  [data-domain="thermal"] { --tone: var(--color-thermal); --tint: var(--color-thermal-soft); --deep: var(--color-thermal-ink); }
+  [data-domain="energy"] { --tone: var(--color-energy); --tint: var(--color-energy-soft); --deep: var(--color-energy-ink); }
+  [data-domain="power"] { --tone: var(--color-power); --tint: var(--color-power-soft); --deep: var(--color-power-ink); }
+  [data-domain="critical"] { --tone: var(--color-critical); --tint: var(--color-critical-soft); --deep: var(--color-critical-ink); }
+  .metric { container-type: inline-size; display: flex; flex-direction: column; gap: .75rem; padding: 1rem 1.125rem; text-align: left; }
+  button.metric:hover { border-color: var(--tone); box-shadow: 0 3px 10px rgb(36 59 100 / 9%); }
+  .metric-value { font-size: clamp(1.55rem, 13cqi, 2rem); font-weight: 650; line-height: 1.15; letter-spacing: -.035em; }
+  .metric-value.compound { font-size: clamp(1.05rem, 9cqi, 1.55rem); }
+  .metric-symbol { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--tint); color: var(--deep); }
+  .metric-trend { width: 38%; min-width: 48px; max-width: 112px; }
+  @container (width < 196px) { .metric-trend { width: 28%; } }
+}
+
+@keyframes spin-drive { to { transform: rotate(360deg); } }
+.rotor { transform-box: fill-box; transform-origin: center; animation: spin-drive 3s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.animate-flow-fast { stroke-dasharray: 12 8; animation: flow 1.25s linear infinite; }
+.animate-flow-medium { stroke-dasharray: 12 8; animation: flow 1.8s linear infinite; }
+.animate-flow-slow { stroke-dasharray: 6 4; animation: flow 3s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
